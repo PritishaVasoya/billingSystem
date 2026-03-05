@@ -1,0 +1,24 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+table,
+thead,
+th,
+tr,
+td {
+    border: 1px solid black;
+    border-collapse: collapse;
+    padding: 8px;
+    margin: 20px;
+}
+
+input[type="number"] {
+    outline: none;
+    border: 0;
+}
+input{
+    width: 70px;
+}
