@@ -25,53 +25,51 @@ function displayTableHead() {
     table.appendChild(header);
 }
 
-function renderValue(product) {
+function renderValue(product, i) {
     let tableBody = document.createElement('tbody');
     tableBody.innerHTML += `<tr>
     <td>${product.id}</td>
     <td>${product.name}</td>
     <td class="price">${product.price}</td>
-    <td><input type="number" oninput="calculateDiscount(event)" id="quantity" class="qty"></td>
+    <td><input type="number" oninput="calculateDiscount(event)" id="quantity" class="qty""></td>
     <td><input type="text" id="discount" class="discount" readonly></td>
     <td><input type="text" id="total" class="total" readonly></td>
     </tr>`
     table.appendChild(tableBody);
 }
 
-let arr = [];
 function calculateDiscount(e) {
     if (e.target.classList.contains('qty')) {
-        const row = e.target.closest('tr');
-        const qty = e.target.value;
-        const discountInput = row.querySelector('.discount');
-        const totalValue = row.querySelector('.total');
-        const price = row.querySelector('.price').innerHTML;
+        let row = e.target.closest("tr");
+        let qty = e.target.value;
+        let discount = row.querySelector('.discount');
+        let total = row.querySelector('.total');
+        let price = row.querySelector('.price').innerText;
+
         if (qty >= 2 && qty < 3) {
-            discountInput.value = parseInt(10)
+            discount.value = parseInt(10)
         } else if (qty >= 3 && qty < 4) {
-            discountInput.value = parseInt(15)
+            discount.value = parseInt(15);
         } else if (qty >= 4 && qty < 5) {
-            discountInput.value = parseInt(20)
+            discount.value = parseInt(20);
         } else if (qty >= 5) {
-            discountInput.value = parseInt(50)
+            discount.value = parseInt(50);
         } else {
-            discountInput.value = '0'
+            discount.value = parseInt(0)
         }
-        let discount = discountInput.value;
-        let totalPrice = price * qty;
-        let discountInRs = (totalPrice * discount) / 100;
-        let total = totalPrice - discountInRs;
-        totalValue.value = total;
-        arr.push(parseInt(totalValue.value));
-        return arr;
+        let totalValue = price * qty;
+        let discountValue = (totalValue * discount.value) / 100;
+        total.value = totalValue - parseInt(discountValue);
     }
 }
 
 function countTotal() {
-    document.getElementById('totalValue').value = arr.reduce(getSum, 0);
-    function getSum(total, num) {
-        return total + num;
+    let total = 0;
+    let totalRow = document.querySelectorAll('.total');
+    for (let i = 0; i < totalRow.length; i++) {
+        total += parseInt(totalRow[i].value);
     }
+    document.getElementById('totalValue').value = total;
 }
 
 shirtList.map((prod, i) => renderValue(prod, i))
